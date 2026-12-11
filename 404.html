@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Jaswanth MK</title>
+<meta name="description" content="This page could not be found. Go back to the portfolio of Jaswanth MK, freelance AI website creator.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04050c">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --base:#04050c; --heading:#eef0f6; --body:#b9becf; --line:rgba(255,255,255,.15); --glass:rgba(255,255,255,.07); --grad:linear-gradient(100deg,#37d6ff 0%,#8b7bff 52%,#f06bff 100%); }
+* { margin:0; box-sizing:border-box; }
+html { overflow-x:clip; }
+body { min-height:100vh; min-height:100svh; background:var(--base); color:var(--body); font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; display:grid; place-items:center; text-align:center; overflow-x:hidden; position:relative;
+  padding:max(1.5rem,env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) max(1.5rem,env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px)); }
+body::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(40% 40% at 25% 30%,rgba(55,214,255,.22),transparent 70%),radial-gradient(40% 40% at 75% 35%,rgba(139,123,255,.25),transparent 70%),radial-gradient(40% 40% at 55% 80%,rgba(240,107,255,.2),transparent 70%); }
+main { position:relative; z-index:1; width:100%; max-width:32rem; display:flex; flex-direction:column; align-items:center; gap:1.1rem; }
+.logo { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:.8rem; background:var(--grad); color:var(--base); font-weight:500; font-size:1.6rem; line-height:1; text-decoration:none; }
+.code { font-size:clamp(5rem,26vw,9rem); font-weight:500; line-height:1; letter-spacing:-.04em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+h1 { color:var(--heading); font-weight:500; font-size:clamp(1.5rem,5vw,2rem); letter-spacing:-.02em; line-height:1.2; }
+.row { margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; width:100%; }
+.pill { display:inline-flex; align-items:center; justify-content:center; height:3rem; padding:0 1.5rem; border-radius:9999px; background:#fff; color:#2f2f33; font-size:1rem; font-weight:500; text-decoration:none; }
+.pill.ghost { background:var(--glass); color:var(--heading); border:1px solid var(--line); }
+.pill:hover { opacity:.88; }
+:focus-visible { outline:2px solid #37d6ff; outline-offset:3px; border-radius:6px; }
+@media (max-width:480px) { .pill { flex:1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" id="logo" href="./" aria-label="Jaswanth MK, home">J</a>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>This page does not exist</h1>
+  <p>The link may be old or mistyped. Head back to the portfolio to see my work, services and certificate.</p>
+  <div class="row">
+    <a class="pill" id="home" href="./">Back to home</a>
+    <a class="pill ghost" id="contact" href="./#contact">Contact me</a>
+  </div>
+</main>
+<script>
+/* Work out the site root, also when hosted under /repository-name/ on GitHub Pages */
+(function () {
+  var base = '/';
+  if (/\.github\.io$/.test(location.hostname)) { var seg = location.pathname.split('/')[1]; if (seg) base = '/' + seg + '/'; }
+  document.getElementById('logo').href = base;
+  document.getElementById('home').href = base;
+  document.getElementById('contact').href = base + '#contact';
+  var ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = base + 'favicon.svg';
+})();
+</script>
+</body>
+</html>

@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jaswanth MK Portfolio</title>
-<meta name="claude:search" content="One-page portfolio of Jaswanth MK, a freelance AI website creator and digital marketer. Dark site with a liquid ink animation in the hero, services, a featured website project with video, a Digital Marketing training certificate from Corizo, a work process and a contact brief builder.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaswanth MK | Freelance AI Website Creator &amp; Digital Marketer</title>
+<meta name="description" content="Jaswanth MK is a freelance AI website creator and Digital Marketing certified freelancer. See my work, services and certificate, then start a project.">
+<meta name="theme-color" content="#04050c">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaswanth MK | Freelance AI Website Creator &amp; Digital Marketer">
+<meta property="og:description" content="Freelance AI website creator and Digital Marketing certified freelancer. See my work, services and certificate.">
+<meta property="og:image" content="certificate.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
@@ -41,7 +47,7 @@
 }
 * { margin: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; max-width: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
 body {
   background: var(--base);
   color: var(--body);
@@ -50,6 +56,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: hidden;
+  max-width: 100%;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -106,6 +113,24 @@ img, video { max-width: 100%; display: block; }
 .nav a { font-size: .93rem; color: var(--body); white-space: nowrap; transition: color 150ms var(--ease); }
 .nav a:hover, .nav a.on { color: var(--heading); }
 @media (min-width: 900px) { .nav { display: flex; } }
+.top-actions { display: flex; align-items: center; gap: .6rem; }
+.menu-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); display: grid; place-content: center; gap: .375rem; }
+.menu-btn span { display: block; width: 1.1rem; height: 1.5px; background: var(--heading); transition: transform 200ms var(--ease); }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(.235rem) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-.235rem) rotate(-45deg); }
+.top.menu-open { background: rgba(4,5,12,.97); border-bottom-color: var(--line-soft); }
+.menu {
+  position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto;
+  padding: calc(5.5rem + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(2rem + env(safe-area-inset-bottom, 0px)) var(--gutter);
+  background: var(--base);
+}
+.menu nav { display: grid; }
+.menu nav a { padding: 1rem 0; border-bottom: 1px solid var(--line-soft); font-size: 1.5rem; font-weight: 500; color: var(--heading); letter-spacing: -.01em; }
+.menu .pill { align-self: flex-start; }
+.menu-contact { display: grid; gap: .6rem; font-size: .95rem; }
+.menu-contact a { color: var(--body); overflow-wrap: anywhere; }
+@media (min-width: 900px) { .menu-btn { display: none; } .menu { display: none !important; } }
+@media (max-width: 420px) { .top-actions .hire { display: none; } }
 
 /* ---------- hero ---------- */
 .hero {
@@ -213,6 +238,7 @@ h2 {
 .frame-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem .9rem; background: var(--raise); border-bottom: 1px solid var(--line-soft); }
 .frame-bar i { width: .65rem; height: .65rem; border-radius: 50%; background: rgba(255,255,255,.22); }
 .frame-bar span { margin-left: .6rem; font-size: .78rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frame .note { padding: .8rem 1rem; }
 .frame video { width: 100%; aspect-ratio: 848 / 478; background: #000; }
 .work h3 { color: var(--heading); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.015em; line-height: 1.15; }
 .work .meta { margin-top: .5rem; color: var(--dim); font-size: .9rem; }
@@ -252,7 +278,7 @@ h2 {
 .rows div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .75rem; padding: .85rem 0; border-top: 1px solid var(--line-soft); font-size: .95rem; align-items: center; }
 .rows dt { color: var(--dim); }
 .rows dd { margin: 0; color: var(--heading); display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.copy-btn { border: 1px solid var(--line); background: var(--glass); border-radius: 9999px; padding: .15rem .7rem; font-size: .76rem; color: var(--body); transition: background 150ms var(--ease); }
+.copy-btn { border: 1px solid var(--line); background: var(--glass); border-radius: 9999px; padding: .4rem .9rem; min-height: 2.25rem; font-size: .76rem; color: var(--body); transition: background 150ms var(--ease); }
 .copy-btn:hover { background: var(--glass-strong); }
 
 .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 2.5rem 1rem; background: rgba(2,3,8,.92); backdrop-filter: blur(6px); }
@@ -276,21 +302,29 @@ h2 {
 .field label { font-size: .82rem; color: var(--dim); }
 .field input, .field select, .field textarea {
   width: 100%; border-radius: .8rem; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--heading);
-  font: inherit; font-size: .98rem; padding: .75rem .95rem; min-height: 2.9rem; transition: border-color 150ms var(--ease), background 150ms var(--ease);
+  font: inherit; font-size: 1rem; padding: .75rem .95rem; min-height: 2.9rem; transition: border-color 150ms var(--ease), background 150ms var(--ease);
 }
 .field select option { background: var(--raise); color: var(--heading); }
 .field textarea { resize: vertical; min-height: 6rem; line-height: 1.5; }
-.field input::placeholder, .field textarea::placeholder { color: var(--dim); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--violet); background: rgba(255,255,255,.08); }
 .field.out textarea { background: rgba(55,214,255,.06); border-style: dashed; min-height: 7.5rem; color: var(--body); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
-.note { font-size: .82rem; color: var(--dim); min-height: 1.2em; }
+.note { font-size: .88rem; color: var(--dim); min-height: 1.3em; }
+.note.ok { color: var(--good); }
+.note.err { color: #ff9a9a; }
+.field input[aria-invalid="true"] { border-color: #ff9a9a; }
 
-footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); font-size: .85rem; color: var(--dim); }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+footer.foot { border-top: 1px solid var(--line-soft); padding: 3rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); font-size: .92rem; color: var(--dim); }
+.foot-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1fr); gap: 3rem; } }
+.foot-brand p { margin-top: .9rem; max-width: 22rem; }
+.foot-col { display: grid; gap: .2rem; align-content: start; }
+.foot-col a { color: var(--body); padding: .4rem 0; overflow-wrap: anywhere; transition: color 150ms var(--ease); }
+.foot-col a:hover { color: var(--heading); }
+.foot-base { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: .82rem; }
 
 @media (max-width: 640px) {
-  .top .pill { height: 2.4rem; padding: 0 1rem; font-size: .85rem; }
+  .top .pill { height: 2.75rem; padding: 0 1.1rem; font-size: .88rem; }
   .facts div, .rows div { grid-template-columns: 5.4rem minmax(0, 1fr); }
   .hero .cta .pill { flex: 1 1 100%; max-width: 20rem; }
 }
@@ -302,6 +336,9 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
 </style>
 
 <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
 
 <header class="top" id="top" data-rv style="--y:-.75rem;--d:150ms">
   <a class="brand" href="#hero" aria-label="Jaswanth MK, home">
@@ -315,8 +352,26 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
     <a href="#certificate">Certificate</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="pill sm" href="#contact">Hire me</a>
+  <div class="top-actions">
+    <a class="pill sm hire" href="#contact">Hire me</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
 </header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#certificate">Certificate</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="pill" href="#contact">Hire me</a>
+  <div class="menu-contact">
+    <a href="mailto:mkjaswanth001@gmail.com">mkjaswanth001@gmail.com</a>
+    <a href="tel:+917708003022">+91 77080 03022</a>
+  </div>
+</div>
 
 <main>
 <section class="hero" id="hero">
@@ -414,6 +469,7 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
         <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Screen recording of the Hashtag Clothing website">
           <source src="work.mp4" type="video/mp4">
         </video>
+        <p class="note err" id="vnote" role="status" hidden>The video could not load. Check your connection and refresh the page.</p>
       </figure>
       <div>
         <h3>Hashtag Clothing, Thiruvarur</h3>
@@ -448,7 +504,7 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
     <h2>Trained and certified in digital marketing</h2>
     <div class="cert">
       <button class="cert-img" type="button" id="certOpen" aria-label="Open certificate full size">
-        <img src="certificate.jpg" alt="Corizo certificate of training in Digital Marketing, presented to Jaswanth MK" width="1654" height="1170" loading="lazy">
+        <img src="certificate.jpg" alt="Corizo certificate of training in Digital Marketing, presented to Jaswanth MK" width="1400" height="985" loading="lazy">
         <span>Click to enlarge</span>
       </button>
       <div>
@@ -481,10 +537,10 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
           <li>When you would like to launch</li>
         </ul>
       </div>
-      <form class="brief glass" id="brief" autocomplete="off">
+      <form class="brief glass" id="brief" autocomplete="off" novalidate>
         <div class="two">
-          <div class="field"><label for="fName">Your name</label><input id="fName" type="text" placeholder="e.g. Priya"></div>
-          <div class="field"><label for="fBiz">Business or idea</label><input id="fBiz" type="text" placeholder="e.g. Bakery in Chennai"></div>
+          <div class="field"><label for="fName">Your name</label><input id="fName" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="fBiz">Business or idea</label><input id="fBiz" type="text" required></div>
         </div>
         <div class="field">
           <label for="fNeed">What do you need?</label>
@@ -497,7 +553,7 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
             <option>Not sure yet, I want advice</option>
           </select>
         </div>
-        <div class="field"><label for="fMsg">Anything else I should know?</label><textarea id="fMsg" placeholder="Timeline, examples you like, what you sell..."></textarea></div>
+        <div class="field"><label for="fMsg">Anything else I should know? (optional)</label><textarea id="fMsg"></textarea></div>
         <div class="field out"><label for="fOut">Your message</label><textarea id="fOut" readonly></textarea></div>
         <div class="actions">
           <button class="pill" type="submit" id="copyBrief">Copy my message</button>
@@ -512,10 +568,24 @@ footer.foot { border-top: 1px solid var(--line-soft); padding: 2rem 0 calc(2rem 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span>© 2026 Jaswanth MK. Built with AI, checked by hand.</span>
-    <span>Freelance AI website creator · Digital Marketing certified</span>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#hero" aria-label="Jaswanth MK, back to top"><span class="logo" aria-hidden="true">J</span>Jaswanth MK</a>
+      <p>Freelance AI website creator and Digital Marketing certified freelancer.</p>
+    </div>
+    <nav class="foot-col" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="foot-col">
+      <a href="mailto:mkjaswanth001@gmail.com">mkjaswanth001@gmail.com</a>
+      <a href="tel:+917708003022">+91 77080 03022</a>
+    </div>
   </div>
+  <div class="wrap foot-base"><span>© <span id="year">2026</span> Jaswanth MK. All rights reserved.</span></div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate full size">
@@ -1796,11 +1866,33 @@ function fluidSimulation(canvas) {
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
 
-  /* contact: build the message live, show only the channels that are filled in */
+  /* year */
+  $('#year').textContent = new Date().getFullYear();
+
+  /* mobile menu */
+  const btn = $('#menuBtn'), menu = $('#menu');
+  function setMenu(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    top.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  btn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* video load error */
+  const vsrc = $('.frame video source');
+  if (vsrc) vsrc.addEventListener('error', () => { $('#vnote').hidden = false; });
+
+  /* contact: build the message live, validate, and show clear messages */
   const out = $('#fOut'), form = $('#brief'), note = $('#note');
-  const wa = $('#goWa'), mail = $('#goMail');
+  const wa = $('#goWa'), mail = $('#goMail'), nameEl = $('#fName'), bizEl = $('#fBiz');
+  const waNum = (CONTACT.whatsapp || '').replace(/\D/g, '');
   function compose() {
-    const name = $('#fName').value.trim(), biz = $('#fBiz').value.trim(), need = $('#fNeed').value, msg = $('#fMsg').value.trim();
+    const name = nameEl.value.trim(), biz = bizEl.value.trim(), need = $('#fNeed').value, msg = $('#fMsg').value.trim();
     let t = 'Hi Jaswanth, ' + (name ? "I'm " + name : 'I found your portfolio') + (biz ? ' from ' + biz : '') + '.\n';
     t += 'I need: ' + need + '.';
     if (msg) t += '\n' + msg;
@@ -1808,23 +1900,47 @@ function fluidSimulation(canvas) {
   }
   function refresh() {
     const t = compose(); out.value = t;
-    if (CONTACT.whatsapp) wa.href = 'https://wa.me/' + CONTACT.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+    if (waNum) wa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(t);
     if (CONTACT.email) mail.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Website project enquiry') + '&body=' + encodeURIComponent(t);
   }
-  form.addEventListener('input', refresh); refresh();
+  function say(msg, kind) { note.textContent = msg; note.className = 'note' + (kind ? ' ' + kind : ''); }
+  function validate() {
+    nameEl.removeAttribute('aria-invalid'); bizEl.removeAttribute('aria-invalid');
+    if (nameEl.value.trim().length < 2) { nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); say('Please enter your name so I know who to reply to.', 'err'); return false; }
+    if (bizEl.value.trim().length < 2) { bizEl.setAttribute('aria-invalid', 'true'); bizEl.focus(); say('Please tell me about your business or idea.', 'err'); return false; }
+    return true;
+  }
+  form.addEventListener('input', () => { refresh(); if (note.classList.contains('err')) say(''); });
+  refresh();
   form.addEventListener('submit', e => {
     e.preventDefault();
-    copyText(out.value, out).then(ok => { note.textContent = ok ? 'Message copied. Paste it into a chat or email to me.' : 'Select the message above and copy it.'; });
+    if (!validate()) return;
+    copyText(out.value, out).then(ok => ok
+      ? say('Message copied. Paste it into a chat or email to me.', 'ok')
+      : say('Could not copy automatically. Select the message above and copy it.', 'err'));
+  });
+  wa.addEventListener('click', e => {
+    if (!validate()) { e.preventDefault(); return; }
+    refresh(); say('Opening WhatsApp. If nothing opens, copy the message and send it to +91 77080 03022.', 'ok');
+  });
+  mail.addEventListener('click', e => {
+    if (!validate()) { e.preventDefault(); return; }
+    refresh(); say('Opening your email app. If nothing opens, write to ' + CONTACT.email + '.', 'ok');
   });
 
   const box = $('#links'); const items = [];
-  if (CONTACT.whatsapp) { wa.hidden = false; items.push(['WhatsApp', '+' + CONTACT.whatsapp.replace(/\D/g, ''), 'https://wa.me/' + CONTACT.whatsapp.replace(/\D/g, '')]); }
+  if (waNum) { wa.hidden = false; items.push(['WhatsApp', '+' + waNum, 'https://wa.me/' + waNum, true]); }
   if (CONTACT.email) { mail.hidden = false; items.push(['Email', CONTACT.email, 'mailto:' + CONTACT.email]); }
   if (CONTACT.phone) items.push(['Call', '+91 77080 03022', 'tel:+' + CONTACT.phone.replace(/\D/g, '')]);
-  if (CONTACT.instagram) items.push(['Instagram', '@' + CONTACT.instagram.replace(/^@/, ''), 'https://instagram.com/' + CONTACT.instagram.replace(/^@/, '')]);
+  if (CONTACT.instagram) items.push(['Instagram', '@' + CONTACT.instagram.replace(/^@/, ''), 'https://instagram.com/' + CONTACT.instagram.replace(/^@/, ''), true]);
   if (items.length) {
     box.hidden = false;
-    items.forEach(([k, v, h]) => { const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<span>' + k + '</span>'; const s = document.createElement('small'); s.textContent = v; a.appendChild(s); box.appendChild(a); });
+    items.forEach(([k, v, h, ext]) => {
+      const a = document.createElement('a'); a.href = h;
+      if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      const label = document.createElement('span'); label.textContent = k; a.appendChild(label);
+      const s = document.createElement('small'); s.textContent = v; a.appendChild(s); box.appendChild(a);
+    });
   }
 })();
 </script>

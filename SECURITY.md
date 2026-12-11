@@ -1,21 +1,9 @@
 # Security Policy
 
-## Supported Versions
+This is a static portfolio website (HTML, CSS and JavaScript). It has no server, database, login or stored user data.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a vulnerability
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+If you find a security problem, please email **mkjaswanth001@gmail.com** with the subject "Security report". Include the page address, what you found and the steps to reproduce it. Please do not open a public issue for security problems.
 
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+You can expect a reply within a few days. Confirmed issues are fixed as soon as possible and the reporter is told when the fix is live.
